@@ -1,0 +1,443 @@
+{
+  "78/xiaozhi-esp32": {
+    "stars": 34942,
+    "pushed": "2026-12-21",
+    "created": "2024-08-31",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "AideaHandesen-dvs/tempmeter": {
+    "stars": 2,
+    "pushed": "2026-10-12",
+    "created": "2026-01-31",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "Blueforcer/awtrix3": {
+    "stars": 2333,
+    "pushed": "2026-09-20",
+    "created": "2023-03-17",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "Bodmer/TFT_eSPI": {
+    "stars": 5007,
+    "pushed": "2026-04-03",
+    "created": "2017-02-22",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "DWCD-Bingo/ESP32-PrintBridge": {
+    "stars": 20,
+    "pushed": "2026-12-20",
+    "created": "2026-12-20",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "ESPARGOS/esp-sdr": {
+    "stars": 1903,
+    "pushed": "2026-11-16",
+    "created": "2026-09-28",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "ESPARGOS/esp-web-sdr": {
+    "stars": 142,
+    "pushed": "2026-10-17",
+    "created": "2026-09-28",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "FastLED/FastLED": {
+    "stars": 7552,
+    "pushed": "2026-12-22",
+    "created": "2013-11-10",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "GEH00073/MicroLink_Crawler": {
+    "stars": 3,
+    "pushed": "2026-09-04",
+    "created": "2026-07-20",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "HASwitchPlate/openHASP": {
+    "stars": 1042,
+    "pushed": "2026-12-22",
+    "created": "2020-01-18",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "HomeSpan/HomeSpan": {
+    "stars": 2243,
+    "pushed": "2026-12-21",
+    "created": "2020-07-19",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "MatixYo/ESP32-Plane-Radar": {
+    "stars": 1152,
+    "pushed": "2026-09-30",
+    "created": "2026-05-31",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "Mustafa-git05/Gesture-Rover": {
+    "stars": 2,
+    "pushed": "2026-12-20",
+    "created": "2026-12-20",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "NPUZTY/cybobox": {
+    "stars": 3,
+    "pushed": "2026-12-22",
+    "created": "2026-12-20",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "OpenEPaperLink/OpenEPaperLink": {
+    "stars": 1915,
+    "pushed": "2026-12-18",
+    "created": "2022-12-03",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "V4C38/esp32-fluidbox": {
+    "stars": 143,
+    "pushed": "2026-08-10",
+    "created": "2026-08-06",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "arendst/Tasmota": {
+    "stars": 25106,
+    "pushed": "2026-12-22",
+    "created": "2017-01-28",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "atomic14/esp32-tv": {
+    "stars": 277,
+    "pushed": "2024-10-19",
+    "created": "2023-09-17",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "atomic14/esp32-walkie-talkie": {
+    "stars": 661,
+    "pushed": "2025-06-14",
+    "created": "2021-04-05",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "bdring/FluidNC": {
+    "stars": 2689,
+    "pushed": "2026-12-22",
+    "created": "2021-08-22",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "bitluni/ESP32Lib": {
+    "stars": 546,
+    "pushed": "2026-12-18",
+    "created": "2019-01-29",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "curisama/The-Badge": {
+    "stars": 74,
+    "pushed": "2026-10-05",
+    "created": "2026-09-11",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "daniloc/esp32s3-zigbee-sdr": {
+    "stars": 4,
+    "pushed": "2026-12-21",
+    "created": "2026-12-21",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "datascale-ai/inksight": {
+    "stars": 858,
+    "pushed": "2026-07-15",
+    "created": "2026-03-05",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "esp-rs/esp-hal": {
+    "stars": 2251,
+    "pushed": "2026-12-22",
+    "created": "2021-11-18",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "esphome/esp-web-tools": {
+    "stars": 712,
+    "pushed": "2026-12-21",
+    "created": "2021-05-27",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "esphome/esphome": {
+    "stars": 12338,
+    "pushed": "2026-12-22",
+    "created": "2018-04-06",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/arduino-esp32": {
+    "stars": 18030,
+    "pushed": "2026-12-22",
+    "created": "2016-10-06",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-csi": {
+    "stars": 1833,
+    "pushed": "2026-04-22",
+    "created": "2021-02-20",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-detection": {
+    "stars": 188,
+    "pushed": "2026-03-05",
+    "created": "2025-04-29",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-dl": {
+    "stars": 1258,
+    "pushed": "2026-12-16",
+    "created": "2018-11-16",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-drone": {
+    "stars": 2678,
+    "pushed": "2026-10-26",
+    "created": "2020-06-22",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-idf": {
+    "stars": 19807,
+    "pushed": "2026-12-22",
+    "created": "2016-08-17",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-matter": {
+    "stars": 1120,
+    "pushed": "2026-12-22",
+    "created": "2022-05-18",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-now": {
+    "stars": 834,
+    "pushed": "2026-11-25",
+    "created": "2021-08-27",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-sr": {
+    "stars": 1625,
+    "pushed": "2026-12-22",
+    "created": "2019-07-29",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-who": {
+    "stars": 2197,
+    "pushed": "2026-11-04",
+    "created": "2018-10-26",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp-zigbee-sdk": {
+    "stars": 399,
+    "pushed": "2026-12-14",
+    "created": "2022-08-16",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "espressif/esp32-camera": {
+    "stars": 2873,
+    "pushed": "2026-12-02",
+    "created": "2018-11-13",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "frolic/pocket-pet": {
+    "stars": 7,
+    "pushed": "2026-08-20",
+    "created": "2026-08-11",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "gventino/cyd-todo": {
+    "stars": 1,
+    "pushed": "2026-11-30",
+    "created": "2026-11-25",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "jeonghopark/esp32-ai": {
+    "stars": 3,
+    "pushed": "2026-09-05",
+    "created": "2026-09-05",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "jonathanmuller/NoModem": {
+    "stars": 10436,
+    "pushed": "2026-12-21",
+    "created": "2026-12-17",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "lpolasek/OpenRUNN": {
+    "stars": 1,
+    "pushed": "2026-09-14",
+    "created": "2026-09-04",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "lspr98/bike-computer-32": {
+    "stars": 91,
+    "pushed": "2024-06-03",
+    "created": "2023-12-03",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "lvgl/lvgl": {
+    "stars": 25446,
+    "pushed": "2026-12-22",
+    "created": "2016-06-08",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "marcel-licence/esp32_basic_synth": {
+    "stars": 322,
+    "pushed": "2025-06-17",
+    "created": "2021-03-02",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "meshtastic/firmware": {
+    "stars": 8765,
+    "pushed": "2026-12-22",
+    "created": "2020-02-01",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "micropython/micropython": {
+    "stars": 22372,
+    "pushed": "2026-12-22",
+    "created": "2013-12-20",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "nruizneiman/IRis": {
+    "stars": 40,
+    "pushed": "2026-11-18",
+    "created": "2026-11-01",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "pschatzmann/ESP32-A2DP": {
+    "stars": 2837,
+    "pushed": "2026-12-21",
+    "created": "2020-03-27",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "raphaelbs/tintinha": {
+    "stars": 2,
+    "pushed": "2026-12-22",
+    "created": "2026-12-20",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "rossumur/esp_8_bit": {
+    "stars": 1216,
+    "pushed": "2023-02-17",
+    "created": "2020-05-11",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "ruvnet/RuView": {
+    "stars": 109534,
+    "pushed": "2026-12-22",
+    "created": "2025-06-07",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "s-iwaki-d/ESP32Drop": {
+    "stars": 49,
+    "pushed": "2026-09-07",
+    "created": "2026-09-04",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "s60sc/ESP32-CAM_MJPEG2SD": {
+    "stars": 1827,
+    "pushed": "2026-12-16",
+    "created": "2020-02-06",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "schreibfaul1/ESP32-audioI2S": {
+    "stars": 1747,
+    "pushed": "2026-12-22",
+    "created": "2018-10-28",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "skizzophrenic/Cardputer-CSI-Human-Detector": {
+    "stars": 318,
+    "pushed": "2026-07-18",
+    "created": "2026-06-20",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "sle118/squeezelite-esp32": {
+    "stars": 2295,
+    "pushed": "2026-12-14",
+    "created": "2019-05-21",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "thelastoutpostworkshop/gpio_viewer": {
+    "stars": 1642,
+    "pushed": "2026-11-30",
+    "created": "2023-12-07",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "usetrmnl/trmnl-firmware": {
+    "stars": 1238,
+    "pushed": "2026-12-22",
+    "created": "2024-01-13",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "wled/WLED": {
+    "stars": 19298,
+    "pushed": "2026-12-22",
+    "created": "2016-12-20",
+    "archived": false,
+    "checked": "2026-12-22"
+  },
+  "zhing2006/esp-gbx": {
+    "stars": 11,
+    "pushed": "2026-11-01",
+    "created": "2026-10-12",
+    "archived": false,
+    "checked": "2026-12-22"
+  }
+}

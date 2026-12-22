@@ -1,0 +1,6 @@
+public/
+__pycache__/
+discovery/
+.DS_Store
+.env*
+.scout/
