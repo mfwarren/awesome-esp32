@@ -7,4 +7,6 @@
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 8 14 14 14h3m-4-4 4 4-4 4M2 19h3q2 0 4-3m5-8q2-3 5-3h3m-4-4 4 4-4 4"/></symbol>
 <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3m7 4h-3m3 6h-3m-4 7v-3m-6 3v-3M2 15h3m-3-6h3"/><rect x="10" y="10" width="4" height="4"/></symbol>
+<symbol id="images" viewBox="0 0 24 24"><rect x="5" y="3" width="17" height="15" rx="2"/><circle cx="10" cy="8" r="1.5"/><path d="m6 16 4-4 3 2 4-5 5 6M2 6v13q0 2 2 2h15"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 </svg>

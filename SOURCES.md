@@ -10,7 +10,7 @@ The first catalog was assembled on 22 December 2026. Three directories helped su
 
 [CC0](https://creativecommons.org/publicdomain/zero/1.0/) applies only to rights held by the person making the dedication. Each linked project has its own terms. Check those before reusing code, designs, documentation, media or branding. Directory inclusion implies no endorsement or commercial permission. This repository has no separate outbound license yet.
 
-Project descriptions are freshly written and the illustrations are original diagrams, not photographs or assembly instructions. Technical claims come from the linked projects and have not all been reproduced on hardware. Difficulty reflects editorial judgment. Chip tags indicate documented examples or targets and are intentionally non-exhaustive. A chip match alone does not guarantee board compatibility.
+Project descriptions and fallback illustrations are original to this directory. Technical claims come from the linked projects and have not all been reproduced on hardware. Difficulty reflects editorial judgment. Chip tags indicate documented examples or targets and are intentionally non-exhaustive. A chip match alone does not guarantee board compatibility.
 
 ## Further references
 
@@ -18,3 +18,11 @@ Project descriptions are freshly written and the illustrations are original diag
 - [RuView](https://github.com/ruvnet/RuView), [ESP-CSI](https://github.com/espressif/esp-csi), [ESP-SDR](https://github.com/ESPARGOS/esp-sdr) and [NoModem](https://github.com/jonathanmuller/NoModem) provide primary project documentation. Radio experiments may require special authorization or a test lab. Respect privacy and obtain consent for sensing projects.
 - [Espressif development kits](https://www.espressif.com/en/products/devkits), [SoC portfolio](https://dl.espressif.com/public/Espressif-SoC-Portfolio-2026.pdf) and the individual board guides linked from each chip page are the references for hardware selection.
 - GitHub supplies repository stars, archive status and push dates. Dates and stars describe a whole repository, including other platforms. Distributor links are unpaid searches. No stock or price is guaranteed.
+
+## Project images
+
+The [media catalog](data/media.psv) points to images hosted by project maintainers, hardware makers, documentation sites and demo videos. Each gallery caption links to its source. Images remain with their respective owners. The site does not bundle third-party image files. Loading a preview contacts the image host directly, with the referring page withheld. The image count includes examples, screenshots, video previews and labeled renders.
+
+The FluidBox, Cardputer CSI, esp-gbx and IRis previews come via [hector6872’s gallery](https://github.com/hector6872/awesome-esp32/tree/main/media). The WLED table runner is [Erin St Blaine’s Adafruit build](https://learn.adafruit.com/animated-neopixel-table-runner-with-wled). The [Cybobox project by NPUZTY](https://github.com/NPUZTY/cybobox) specifies [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Recheck restrictions before adding any commercial features.
+
+For corrections or removal, [open an issue](https://github.com/mfwarren/awesome-esp32/issues) with the relevant project and image URL.

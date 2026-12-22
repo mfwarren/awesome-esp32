@@ -6,8 +6,8 @@ import shutil
 from html import escape as e
 from urllib.parse import quote
 
-from art import draw
 from common import DATA, OUT, REPO, ROOT, URL, chip, guide, rows, slug
+from media import art, photos
 
 projects = rows("projects")
 chips = rows("chips")
@@ -35,7 +35,7 @@ def page(file, title, desc, body, section="projects"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · Awesome ESP32</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{URL}{file if file != "index.html" else ""}">
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
 </head><body><header><div class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="" width="35" height="35">Awesome ESP32</a>
 <nav>{nav}</nav><a class="github" href="{REPO}">GitHub {icon("arrow")}</a></div></header>
 <main class="wrap">{body}</main>
@@ -47,12 +47,6 @@ def page(file, title, desc, body, section="projects"):
 
 def save(p):
     return f'<button class="save" data-save="{p["id"]}" aria-pressed="false" aria-label="Save {e(p["name"])}">{icon("save")}</button>'
-
-
-def art(p):
-    svg, color = draw(p["art"])
-    (OUT / (p["art"] + ".svg")).write_text(svg)
-    return f'<div class="art" style="background-color:{color}"><img alt="" width="360" height="174" src="{p["art"]}.svg"></div>'
 
 
 def cards(items):
@@ -68,6 +62,7 @@ def cards(items):
             tags += " · Archived"
         attrs = {
             "id": p["id"],
+            "images": len(photos.get(p["repo"], [])),
             "topic": p["topic"],
             "level": p["level"],
             "kind": p["kind"],
@@ -128,7 +123,7 @@ def home():
 <section class="intro"><div><h1>Find your next build<span>.</span></h1><p>{desc}</p></div>
 <button id="random" class="primary">{icon("shuffle")} Surprise me</button></section>
 <div id="filters">{search}{filters}</div>
-<div class="bar"><div class="tabs">{tabs}</div><div class="right"><span id="count" aria-live="polite"></span><button id="clear" hidden>Reset</button>{sort}</div></div>
+<div class="bar"><div class="tabs">{tabs}</div><div class="right"><label class="photo-filter"><input id="images" type="checkbox">With images</label><span id="count" aria-live="polite"></span><button id="clear" hidden>Reset</button>{sort}</div></div>
 <div id="empty" hidden></div>{cards(projects)}""",
     )
 
@@ -169,7 +164,7 @@ def project_page(p):
         p["summary"],
         f'''
 <a class="back" href="./">← All projects</a>
-<section class="feature"><div>{art(p)}{save(p)}</div>
+<section class="feature"><div>{art(p, detail=True)}{save(p)}</div>
 <div><div class="meta">{e(p["topic"])} · {p["kind"]} · {p["level"]}</div><h1>{e(p["name"])}</h1>
 <p>{e(p["summary"])}</p><div class="actions"><a class="primary" href="{source}">View repository {icon("arrow")}</a>{extra}</div>{info}</div></section>
 <section class="notes"><div><h2>What you’ll need</h2><p>{e(p["kit"])}</p><div class="actions">{hardware}</div></div>
@@ -223,6 +218,8 @@ def readme():
         f"- [Can Wi-Fi detect movement through a wall?]({URL}ruview.html) Compare RuView with [Espressif’s CSI examples]({URL}esp-csi.html).",
         f"- [Can a Wi-Fi chip act as an LTE modem?]({URL}nomodem.html) See NoModem’s lab experiment and the [receiver it builds on]({URL}esp-sdr.html).",
         f"- [Where can you start with a ready-made board?]({URL}?level=Beginner) Try a watch that counts your steps or a pixel clock that reads your notifications.",
+        "",
+        f"[Browse {len(photos)} projects with photos or screenshots]({URL}?images=1)",
         "",
         "## Browse by interest",
         "",

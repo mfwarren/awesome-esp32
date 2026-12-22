@@ -1,5 +1,6 @@
 import sys
 import xml.etree.ElementTree as ET
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest import TestCase, mock
@@ -11,6 +12,7 @@ from datetime import date
 import build
 import discover
 from common import OUT, rows, slug
+from media import catalog, photos
 from refresh import weekly_change
 
 
@@ -58,6 +60,36 @@ class Site(TestCase):
                 )
         for svg in OUT.glob("*.svg"):
             ET.parse(svg)
+
+    def test_gallery_and_cover(self):
+        home = (OUT / "index.html").read_text()
+        self.assertIn('id="images"', home)
+        self.assertEqual(home.count('class="cover '), len(photos))
+        for p in rows("projects"):
+            page = (OUT / (slug(p["name"]) + ".html")).read_text()
+            items = photos.get(p["repo"], [])
+            self.assertEqual(page.count("<figure "), len(items))
+            self.assertIn(f'src="{p["art"]}.svg"', page)
+            self.assertEqual("<dialog " in page, bool(items))
+            if items:
+                self.assertIn(escape(items[0]["image"]), home)
+                self.assertEqual(len({item["image"] for item in items}), len(items))
+                for item in items:
+                    self.assertIn(escape(item["source"]), page)
+                    self.assertIn(escape(item["image"]), page)
+
+    def test_untrusted_media(self):
+        for url in [
+            "http://example.org/test.png",
+            "https://unknown.example/pic.jpg",
+            "https://raw.githubusercontent.com/owner/repo/main/photo.jpg",
+        ]:
+            invalid = dict(rows("media")[0], image=url)
+            with (
+                mock.patch("media.rows", side_effect=[rows("projects"), [invalid]]),
+                self.assertRaises(ValueError),
+            ):
+                catalog()
 
     def test_weekly_change(self):
         fresh = {"a": {"stars": 31}, "b": {"stars": 2}}

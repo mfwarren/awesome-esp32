@@ -6,7 +6,7 @@
 
 1. Check the catalog for an existing entry, including former repository names.
 2. Add one line to [data/projects.psv](data/projects.psv). Keep the field order in its header. Use plain text, no pipe characters or embedded newlines. Use a direct GitHub owner/name, a concise unique title and an optional HTTPS link to a demo or companion resource.
-3. Choose an existing topic and illustration from [scripts/art.py](scripts/art.py). Add an original illustration if none fits. Do not copy images from the project.
+3. Choose an existing topic and illustration from [scripts/art.py](scripts/art.py). Add an original illustration if none fits. If there is a suitable project photo or screenshot, add its source to the media catalog below.
 4. List known chip IDs separated by spaces, with the primary chip first. Use 32 for the original ESP32. Mention exact modules, sensors, services and practical limitations. Cite the hardware evidence in your pull request.
 5. Run `python3 scripts/build.py` and `python3 -m unittest discover -s tests -v`. Include the regenerated README. The deploy job refreshes repository stats.
 
@@ -22,3 +22,12 @@
 Beginner projects use ready-made boards or simple connections. Intermediate projects need wiring, configuration or some programming. Advanced entries may require custom hardware, specialist tools, training a model or controlled test conditions.
 
 Please describe the smallest demonstrated result. Explain any gap between that and what the project hopes to do. We exclude unsubstantiated claims, link farms, paid placement and instructions for invasive or unauthorized use.
+
+## Photos and screenshots
+
+Use [data/media.psv](data/media.psv) for reviewed previews. The first row for a repository is the cover. Additional rows appear in the gallery in order. Keep the fallback illustration for every entry.
+
+- Prefer a finished device in use, then a screenshot of the software running. Identify renders, example hardware and video thumbnails accurately. Skip logos, badges, stock art and private details.
+- Link the original host over HTTPS. For GitHub files, use raw.githubusercontent.com with the full 40-character commit SHA. The build derives the file link and repository credit. For other sources, provide an explicit credit and a link to the creator’s page or video. Only reviewed hosts in the [media script](scripts/media.py) are accepted.
+- Write a short caption that works as alt text. Leave the frame field empty for a centered cover, use two percentages such as `50% 35%` for a focal point or `contain` to show the entire frame. Check both the card and full image on a phone.
+- Respect source terms and credits. Send a correction or removal request via [Issues](https://github.com/mfwarren/awesome-esp32/issues) with the project and image link.

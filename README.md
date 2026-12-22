@@ -10,6 +10,8 @@
 - [Can a Wi-Fi chip act as an LTE modem?](https://mfwarren.github.io/awesome-esp32/nomodem.html) See NoModem’s lab experiment and the [receiver it builds on](https://mfwarren.github.io/awesome-esp32/esp-sdr.html).
 - [Where can you start with a ready-made board?](https://mfwarren.github.io/awesome-esp32/?level=Beginner) Try a watch that counts your steps or a pixel clock that reads your notifications.
 
+[Browse 54 projects with photos or screenshots](https://mfwarren.github.io/awesome-esp32/?images=1)
+
 ## Browse by interest
 
 [AI & vision](#ai--vision) · [Audio](#audio) · [Displays](#displays) · [Games](#games) · [Home](#home) · [Lighting](#lighting) · [Radio](#radio) · [Robotics](#robotics) · [Sensing](#sensing) · [Tools](#tools) · [Wearables](#wearables)
@@ -56,10 +58,10 @@ Chip tags are starting points. Check the linked hardware notes before buying a b
 
 ## Games
 
-- **[Pocket Pet](https://github.com/frolic/pocket-pet)** · Raise a tiny pixel pet on your wrist. Your real steps help your companion grow. [Build · Beginner · hardware](https://mfwarren.github.io/awesome-esp32/pocket-pet.html)
 - **[ESP_8_BIT](https://github.com/rossumur/esp_8_bit)** · Turn an original ESP32 into a retro console that generates composite video. [Experiment · Advanced · hardware](https://mfwarren.github.io/awesome-esp32/esp-8-bit.html)
 - **[esp-gbx](https://github.com/zhing2006/esp-gbx)** · Play handheld games with an emulator that translates instructions to RISC-V on the fly. [Experiment · Advanced · hardware](https://mfwarren.github.io/awesome-esp32/esp-gbx.html)
 - **[CYD Todo](https://github.com/gventino/cyd-todo)** · Turn a to-do list into quests on a small touchscreen. [Build · Intermediate · hardware](https://mfwarren.github.io/awesome-esp32/cyd-todo.html)
+- **[Pocket Pet](https://github.com/frolic/pocket-pet)** · Raise a tiny pixel pet on your wrist. Your real steps help your companion grow. [Build · Beginner · hardware](https://mfwarren.github.io/awesome-esp32/pocket-pet.html)
 
 ## Home
 

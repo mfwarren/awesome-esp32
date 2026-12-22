@@ -36,7 +36,7 @@ function render() {
   for (const tab of tabs) tab.setAttribute('aria-pressed', tab.dataset.kind === kind);
   const visible = cards.filter(card => {
     const d = card.dataset;
-    card.hidden = (savedOnly && !saved.has(d.id)) || (kind && kind !== d.kind)
+    card.hidden = ($('#images').checked && d.images === '0') || (savedOnly && !saved.has(d.id)) || (kind && kind !== d.kind)
       || (state.chip && !d.chip.split(' ').includes(state.chip))
       || (state.topic && state.topic !== d.topic) || (state.level && state.level !== d.level)
       || !query.every(word => normalize(d.search).includes(word));
@@ -66,6 +66,7 @@ function render() {
     ? '<h2>No saved projects yet</h2><p>Use the bookmark on a project to save it in this browser.</p><a class="back" href="./">Explore projects →</a>'
     : '<h2>No matches</h2><p>Try fewer filters or a broader search.</p>';
   const filters = Object.entries({...state, kind}).filter(([,v]) => v);
+  if ($('#images').checked) filters.push(['images','1']);
   $('#clear').hidden = !filters.length;
   const url = new URL(location.href);
   url.search = new URLSearchParams(filters);
@@ -79,7 +80,9 @@ if ($('#filters')) {
     $('[data-nav=projects]').classList.remove('active');
     $('[data-nav=saved]').classList.add('active');
   }
+  $('#images').onchange = render;
   function load(search) {
+    $('#images').checked = search.get('images') === '1';
     kind = tabs.find(b => b.dataset.kind === search.get('kind'))?.dataset.kind || '';
     for (const id of fields) {
       const field = $('#' + id);
@@ -100,3 +103,93 @@ if ($('#filters')) {
   load(params);
 }
 window.addEventListener('pageshow', e => { if(e.persisted) location.reload(); });
+
+// An image can finish loading before the deferred script runs.
+function observePhoto(img, loaded, failed) {
+  if (img.complete) (img.naturalWidth ? loaded : failed)();
+  else {
+    img.addEventListener('load', loaded, { once:true });
+    img.addEventListener('error', failed, { once:true });
+  }
+}
+for (const cover of all('.cover')) {
+  const img = cover.querySelector('img');
+  observePhoto(img, async () => {
+    try { await img.decode(); } catch { if (!img.naturalWidth) return cover.remove(); }
+    cover.classList.add('ready');
+    cover.previousElementSibling.hidden = true;
+  }, () => cover.remove());
+}
+
+function setupGallery(gallery) {
+  const slides = all('.slides figure');
+  const thumbs = all('.thumbs button');
+  const viewer = gallery.querySelector('dialog');
+  const available = () => slides.filter(slide => !slide.hasAttribute('data-failed'));
+  let current = slides[0];
+
+  function show(slide) {
+    if (!slide) {
+      current = null;
+      viewer.close();
+      gallery.querySelector('.slides').hidden = true;
+      gallery.querySelector('.thumbs').hidden = true;
+      gallery.querySelector('.art').hidden = false;
+      return;
+    }
+    current = slide;
+    const img = slide.querySelector('img');
+    slides.forEach((item,i) => {
+      item.hidden = item !== slide;
+      thumbs[i]?.setAttribute('aria-pressed', item === slide);
+    });
+    img.loading = 'eager';
+    gallery.querySelector('.art').hidden = true;
+    const choices = available();
+    gallery.querySelector('.thumbs').hidden = choices.length < 2;
+    if (!viewer.open) return;
+    const full = viewer.querySelector('img');
+    full.src = img.src;
+    full.alt = img.alt;
+    viewer.querySelector('.viewer-row div').textContent =
+      (choices.indexOf(slide)+1) + ' / ' + choices.length + ' · ' + img.alt;
+    viewer.querySelectorAll('.prev,.next').forEach(b => b.hidden = choices.length < 2);
+  }
+
+  function move(step) {
+    const choices = available();
+    show(choices[(choices.indexOf(current) + step + choices.length) % choices.length]);
+  }
+  viewer.querySelector('.prev').onclick = () => move(-1);
+  viewer.querySelector('.next').onclick = () => move(1);
+  viewer.querySelector('.close').onclick = () => viewer.close();
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') move(-1);
+    if (event.key === 'ArrowRight') move(1);
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => current?.querySelector('button').focus({preventScroll:true}));
+  slides.forEach((slide,i) => {
+    const img = slide.querySelector('img');
+    const fail = () => {
+      if (slide.dataset.failed) return;
+      slide.dataset.failed = '1';
+      slide.hidden = true;
+      if (thumbs[i]) thumbs[i].hidden = true;
+      show(current === slide ? available()[0] : current);
+    };
+    if (thumbs[i]) {
+      thumbs[i].onclick = () => show(slide);
+      observePhoto(thumbs[i].querySelector('img'), () => {}, fail);
+    }
+    slide.querySelector('.enlarge').onclick = () => {
+      viewer.showModal();
+      show(slide);
+    };
+    observePhoto(img, () => {}, fail);
+  });
+  show(available()[0]);
+}
+if ($('.gallery')) setupGallery($('.gallery'));
