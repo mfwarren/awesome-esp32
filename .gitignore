@@ -4,3 +4,4 @@ discovery/
 .DS_Store
 .env*
 .scout/
+.history/

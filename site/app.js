@@ -42,7 +42,20 @@ function render() {
       || !query.every(word => normalize(d.search).includes(word));
     return !card.hidden;
   });
-  if (state.sort === 'stars') visible.sort((a,b) => b.dataset.stars - a.dataset.stars);
+  for (const card of visible) {
+    const star = card.querySelector('.details span:last-child');
+    const value = card.dataset.week;
+    star.dataset.total ??= star.lastChild.textContent;
+    star.dataset.label ??= star.title;
+    star.lastChild.textContent = state.sort === 'week'
+      ? (value === '' ? '—' : (Number(value)>0?'+':'')+value)
+      : star.dataset.total;
+    star.title = state.sort === 'week' ? 'Change in stars over seven days' : star.dataset.label;
+  }
+  if (state.sort === 'week') {
+    const growth = card => card.dataset.week === '' ? -Infinity : Number(card.dataset.week);
+    visible.sort((a,b) => growth(b) - growth(a));
+  } else if (state.sort === 'stars') visible.sort((a,b) => b.dataset.stars - a.dataset.stars);
   else if (state.sort) visible.sort((a,b) => b.dataset[state.sort].localeCompare(a.dataset[state.sort]));
   visible.forEach(card => $('.grid').append(card));
   $('#count').textContent = visible.length + (visible.length === 1 ? ' project' : ' projects');

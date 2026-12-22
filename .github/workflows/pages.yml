@@ -18,6 +18,12 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/build.py && git diff --exit-code -- README.md
       - run: python3 -m unittest discover -s tests -v
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .history
+          key: esp32-stars-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: esp32-stars-v1-
       - if: github.event_name != 'pull_request'
         run: python3 scripts/refresh.py && python3 scripts/build.py
         env:

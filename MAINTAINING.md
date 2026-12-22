@@ -20,7 +20,7 @@ Discovery runs at 11:17 UTC. It checks three GitHub queries, Hacker News, Hackad
 
 The optional [X recent search](https://docs.x.com/x-api/posts/search-posts-recent) runs only with the Actions secret `X_BEARER_TOKEN`. Confirm API access and usage costs before enabling it. Without a token the report provides a manual X search link. No X credentials belong in the catalog.
 
-[Build and deploy](https://github.com/mfwarren/awesome-esp32/actions/workflows/pages.yml) runs at 11:43 UTC and on main pushes. It refreshes GitHub metadata during deployment. The committed snapshot supports offline builds. A partial refresh keeps the snapshot for failed entries. A complete API failure leaves the previously deployed site in place. Pull requests only run offline checks. Both workflows support manual dispatch. GitHub may [disable schedules after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+[Build and deploy](https://github.com/mfwarren/awesome-esp32/actions/workflows/pages.yml) runs at 11:43 UTC and on main pushes. It refreshes GitHub metadata during deployment. The weekly star sort appears once the Actions cache holds snapshots seven days apart. Missing comparisons are marked with a dash. The committed snapshot supports offline builds. A partial refresh keeps the snapshot for failed entries. A complete API failure leaves the previously deployed site in place. Pull requests only run offline checks. Both workflows support manual dispatch. GitHub may [disable schedules after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 ## Local refresh
 
