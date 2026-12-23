@@ -25,3 +25,9 @@ The optional [X recent search](https://docs.x.com/x-api/posts/search-posts-recen
 ## Local refresh
 
 With GitHub CLI authentication, use `GITHUB_TOKEN="$(gh auth token)" python3 scripts/discover.py` to write local review files in `discovery/`. The seen cache is in `.scout/`. Use `GITHUB_TOKEN="$(gh auth token)" python3 scripts/refresh.py` to update the tracked snapshot. On macOS installations with missing Python root certificates, set `SSL_CERT_FILE=/etc/ssl/cert.pem` for those commands.
+
+## Chip guide
+
+Edit `data/chips.psv` to update silicon specifications, kit names and purchase notes. Compare each entry to the current Espressif datasheet. Use maximum main CPU speed, main SRAM in KB, maximum GPIO count across packages and the radio capabilities of the chip alone. Use `None` for USB OTG on chips with only a serial programming port. PSRAM support describes a capability, so also check the exact module suffix.
+
+Each row of `data/builds.psv` defines one general project goal. List suitable chip IDs in preference order. The first goal covers every family. Named builds come from `data/projects.psv` and keep the listed chip order and parts. The picker filters on all required features before suggesting up to four options. The table and the picker both use the same chip records. To check the browser behavior, try `chips.html?build=mesh&need=wifi` and then select 5 GHz Wi-Fi. The recommendation should change from C6 to C5. Add programmable USB to check the no-match state.

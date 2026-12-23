@@ -6,6 +6,7 @@ import shutil
 from html import escape as e
 from urllib.parse import quote
 
+import chip_guide
 from common import DATA, OUT, REPO, ROOT, URL, chip, guide, rows, slug
 from media import art, photos
 
@@ -33,11 +34,16 @@ def page(file, title, desc, body, section="projects"):
             ("saved", "./?saved=1", icon("save") + 'Saved <span id="tally"></span>'),
         ]
     )
+    assets = (
+        '<link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script>'
+        if file == "chips.html"
+        else ""
+    )
     content = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · Awesome ESP32</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{URL}{file if file != "index.html" else ""}">
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script>{assets}
 </head><body><header><div class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="" width="35" height="35">Awesome ESP32</a>
 <nav>{nav}</nav><a class="github" href="{REPO}">GitHub {icon("arrow")}</a></div></header>
 <main class="wrap">{body}</main>
@@ -181,39 +187,46 @@ def project_page(p):
 <section class="feature"><div>{art(p, detail=True)}{save(p)}</div>
 <div><div class="meta">{e(p["topic"])} · {p["kind"]} · {p["level"]}</div><h1>{e(p["name"])}</h1>
 <p>{e(p["summary"])}</p><div class="actions"><a class="primary" href="{source}">View repository {icon("arrow")}</a>{extra}</div>{info}</div></section>
-<section class="notes"><div><h2>What you’ll need</h2><p>{e(p["kit"])}</p><div class="actions">{hardware}</div>{starter}</div>
+<section class="notes"><div><h2>What you’ll need</h2><p>{e(p["kit"])}</p><div class="actions">{hardware}</div><a class="back" style="margin:0" href="chips.html?build=project-{p["id"]}">Check chip compatibility →</a>{starter}</div>
 <div><h2>Before you start</h2><p>{e(p["note"])}</p></div></section><h2>Explore related projects</h2>{cards(related[:3])}''',
     )
 
 
 def chip_pages():
+    counts = {}
     items = ""
     for c in chips:
         key = c["id"]
         name = chip(key)
         file = f"chip-{key.lower()}.html"
         matches = [p for p in projects if key in p["chips"].split()]
+        counts[key] = len(matches)
         items += f'''<a class="board" href="{file}"><div class="meta">{c["cpu"]} · {len(matches)} projects</div>
-<h2>{name} {icon("next")}</h2><strong>{e(c["use"])}</strong><p>{e(c["wireless"])}</p></a>'''
+<h2>{name} {icon("next")}</h2><strong>{e(c["use"])}</strong><p>{e(chip_guide.wireless(c))}</p></a>'''
         page(
             file,
             name,
             c["use"],
-            f'''<a class="back" href="chips.html">← Chip guide</a><section class="boardintro">
-<div class="meta">{c["cpu"]} · {e(c["wireless"])}</div><h1>{name}</h1><h2>{e(c["use"])}</h2><p>{e(c["note"])}</p>
+            f'''<a class="back" href="chips.html#guides">← Chip guide</a><section class="boardintro">
+<div class="meta">{c["cpu"]} · {e(chip_guide.wireless(c))}</div><h1>{name}</h1><h2>{e(c["use"])}</h2><p>{e(c["note"])}</p>
 <h3>{c["board"]}</h3><div class="actions"><a class="primary" href="{guide(c)}">Espressif guide {icon("arrow")}</a>
 <a class="secondary" href="https://www.digikey.com/en/products/result?keywords={quote(c["board"])}">Find on DigiKey {icon("arrow")}</a>
 <a class="secondary" href="https://www.mouser.com/c/?q={quote(c["board"])}">Find on Mouser {icon("arrow")}</a></div>
+<a href="{chip_guide.datasheet(c)}">Chip datasheet (PDF) ↗</a><br>
 <small>Distributor searches are unpaid. Verify the module suffix, board revision and availability.</small></section>
 <h2>{len(matches)} projects for {name}</h2>{cards(matches)}''',
             "chips",
         )
     page(
         "chips.html",
-        "Chip guide",
-        "Compare ESP32 variants by radio, hardware and project.",
+        "Which ESP32 should I buy?",
+        "Find a development board for your project and compare ESP32 processors, memory, Wi-Fi, Bluetooth, USB and GPIOs side by side.",
         f"""
-<section class="intro"><div><h1>Choose a chip<span>.</span></h1><p>Compare {len(chips)} families. Open a guide for board options, sourcing and matching projects.</p></div></section>
+<section class="intro guide-intro"><div><h1>Which ESP32 should I buy<span>?</span></h1><p>Pick a project, check the features you need and compare {len(chips)} chip families.</p></div>
+<a class="secondary" href="#compare">Compare specs ↓</a></section>
+{chip_guide.picker(chips, counts, projects, icon)}
+{chip_guide.comparison(chips, counts)}
+<div id="guides"><h2>All chip guides</h2><p>See board options, where to buy and projects for each family.</p></div>
 <div class="grid">{items}</div>""",
         "chips",
     )
@@ -223,7 +236,7 @@ def readme():
     lines = [
         "# Awesome ESP32",
         "",
-        f"**[Explore the interactive directory]({URL})** · [Compare {len(chips)} chip families]({URL}chips.html) · [Suggest a project]({REPO}/issues/new?template=suggest.yml)",
+        f"**[Explore the interactive directory]({URL})** · [Find a board]({URL}chips.html) · [Compare {len(chips)} chips]({URL}chips.html#compare) · [Suggest a project]({REPO}/issues/new?template=suggest.yml)",
         "",
         f"{len(projects)} projects, libraries and experiments for the ESP32. Pick a goal below or search the site by board, skill level and parts you already have.",
         "",
@@ -272,6 +285,7 @@ def readme():
 
 def build():
     assert len(set(ids)) == len(ids)
+    chip_guide.validate(chips)
     assert len(board_entries) == len(board_demos), "Duplicate board-only entry"
     assert board_demos.keys() <= {p["repo"] for p in projects}, (
         "Unknown board-only project"

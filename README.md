@@ -1,6 +1,6 @@
 # Awesome ESP32
 
-**[Explore the interactive directory](https://mfwarren.github.io/awesome-esp32/)** · [Compare 11 chip families](https://mfwarren.github.io/awesome-esp32/chips.html) · [Suggest a project](https://github.com/mfwarren/awesome-esp32/issues/new?template=suggest.yml)
+**[Explore the interactive directory](https://mfwarren.github.io/awesome-esp32/)** · [Find a board](https://mfwarren.github.io/awesome-esp32/chips.html) · [Compare 11 chips](https://mfwarren.github.io/awesome-esp32/chips.html#compare) · [Suggest a project](https://github.com/mfwarren/awesome-esp32/issues/new?template=suggest.yml)
 
 66 projects, libraries and experiments for the ESP32. Pick a goal below or search the site by board, skill level and parts you already have.
 

@@ -1,0 +1,14 @@
+id|label|choices|tip
+first|My first board or a mix of projects|S3 C3 C6 32 S2 C5 C61 C2 H2 P4 S31|Start with a general-purpose kit that leaves room to experiment. Check the exact board name in any tutorial you plan to follow.
+sensor|A Wi-Fi sensor or smart button|C3 C2 C6 C61 S3 32 S2 C5 S31|A single core is enough for periodic readings. For a battery build, check the whole board’s sleep current, including the regulator and power LED.
+motion|Wi-Fi motion sensing|C3 S3 32 C6 C5 S2|These are ESPectre targets. You can try motion detection with a router and one board. For RuView, start with the S3 instead.
+home|Home Assistant over Bluetooth|C3 32 S3 C6|ESPHome offers generic Bluetooth proxy firmware for these chips. Put the board near the Bluetooth device with good Wi-Fi coverage.
+mesh|A Zigbee or Thread device|H2 C6 C5 S31|These chips have a built-in 802.15.4 radio. Add Wi-Fi to the requirements if the device also needs to join your wireless network.
+led|LED strips or room lighting|32 S3 C3 S2|All four families have WLED builds. Check strip voltage, power needs and the number of outputs before buying a controller.
+speaker|A Bluetooth speaker or receiver|32 S31|Phone audio over A2DP needs Classic Bluetooth. The original ESP32 is the established choice. For the S31, check ESP-IDF support before buying. Plan for an audio output and amplifier.
+usb|A wired USB keyboard or controller|S2 S3 P4 S31|A programmable USB device port lets the chip act as a keyboard. A USB-to-serial bridge alone cannot do that.
+camera|A camera or vision model|S3 S31 32 S2 P4|Match the sensor connector and pin map to the firmware. For on-device models, prioritize the S3 or P4 and check memory requirements.
+screen|A small touchscreen or e-paper display|S3 C3 32 P4 S2 S31 C61 C5 C6|A small SPI panel can work with little memory. For larger color screens, look for PSRAM and check the display driver.
+video|A large touch panel or MIPI video|P4|For a MIPI display or camera, start with an evaluation kit that exposes the right connectors. A wireless kit may use a second chip.
+voice|A voice assistant or wake word|S3 P4 S31 C3 C5|Check microphone and speaker connections. Smaller chips can run selected wake words. Verify the full speech pipeline on your chosen board.
+radio|A software-defined radio receiver|S3 C5 C6 C61 32 C3 S2 C2 H2 S31|ESP-SDR supports these targets. Capture rates vary by chip. For the NoModem LTE demo specifically, choose the S3.

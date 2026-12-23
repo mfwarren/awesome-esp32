@@ -26,3 +26,9 @@ The [media catalog](data/media.psv) points to images hosted by project maintaine
 The FluidBox, Cardputer CSI, esp-gbx and IRis previews come via [hector6872’s gallery](https://github.com/hector6872/awesome-esp32/tree/main/media). The WLED table runner is [Erin St Blaine’s Adafruit build](https://learn.adafruit.com/animated-neopixel-table-runner-with-wled). The [Cybobox project by NPUZTY](https://github.com/NPUZTY/cybobox) specifies [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Recheck restrictions before adding any commercial features.
 
 For corrections or removal, [open an issue](https://github.com/mfwarren/awesome-esp32/issues) with the relevant project and image URL.
+
+## Chip specifications and buying advice
+
+The [comparison table](https://mfwarren.github.io/awesome-esp32/chips.html#compare) links each chip to its individual Espressif datasheet. The 23 December 2026 review used the family datasheets for clocks, memory, package pin limits, radios and USB capabilities. Use the [ESP8684 datasheet](https://documentation.espressif.com/esp8684_datasheet_en.pdf) for C2. The [C61](https://documentation.espressif.com/esp32-c61_datasheet_en.pdf) sheet lists 30 programmable GPIOs, which differs from the earlier portfolio chart. Check revision-specific limits on the [P4](https://documentation.espressif.com/esp32-p4_datasheet_en.pdf) and the preliminary [S31](https://documentation.espressif.com/esp32-s31_datasheet_en.pdf).
+
+Project presets are editorial recommendations. Examples draw on [ESPectre](https://github.com/francescopace/espectre), [ESPHome Bluetooth proxies](https://github.com/esphome/bluetooth-proxies), [WLED](https://github.com/wled/WLED), [ESP-SDR](https://github.com/ESPARGOS/esp-sdr) and the [A2DP hardware notes](https://github.com/pschatzmann/ESP32-A2DP/wiki/Supported-Hardware). Check the project’s supported targets and board schematic before ordering. The picker does not check stock or prices.
