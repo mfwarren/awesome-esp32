@@ -23,6 +23,12 @@ Beginner projects use ready-made boards or simple connections. Intermediate proj
 
 Please describe the smallest demonstrated result. Explain any gap between that and what the project hopes to do. We exclude unsubstantiated claims, link farms, paid placement and instructions for invasive or unauthorized use.
 
+## No extra hardware
+
+Add a row to [data/board-only.psv](data/board-only.psv) when a reader can do something useful with **one compatible development board and a USB cable**. Describe the specific demo in one or two sentences. This text appears on filtered cards and project pages.
+
+An existing computer, phone, Wi-Fi network or software service is fine. Mention any such requirements, including Home Assistant or MQTT. Exclude demos that require a display, sensors, another board, external wiring, special peripherals or a particular accessory kit. If a larger build needs more parts, make the limits of the single-board demo explicit.
+
 ## Photos and screenshots
 
 Use [data/media.psv](data/media.psv) for reviewed previews. The first row for a repository is the cover. Additional rows appear in the gallery in order. Keep the fallback illustration for every entry.

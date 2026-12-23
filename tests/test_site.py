@@ -61,6 +61,26 @@ class Site(TestCase):
         for svg in OUT.glob("*.svg"):
             ET.parse(svg)
 
+    def test_no_extra_hardware(self):
+        home = (OUT / "index.html").read_text()
+        self.assertIn('id="bare"', home)
+        self.assertEqual(home.count('data-bare="1"'), len(rows("board-only")))
+        for p in rows("projects"):
+            demo = build.board_demos.get(p["repo"])
+            page = (OUT / (slug(p["name"]) + ".html")).read_text()
+            self.assertEqual('class="starter"' in page, bool(demo))
+            if demo:
+                self.assertIn(escape(demo), home)
+                self.assertIn(escape(demo), page)
+                self.assertIn('href="./?bare=1"', page)
+        for repo in (
+            "francescopace/espectre",
+            "ESPresense/ESPresense",
+            "esphome/bluetooth-proxies",
+        ):
+            self.assertIn(repo, build.board_demos)
+        self.assertNotIn("wled/WLED", build.board_demos)
+
     def test_gallery_and_cover(self):
         home = (OUT / "index.html").read_text()
         self.assertIn('id="images"', home)

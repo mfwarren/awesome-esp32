@@ -32,11 +32,14 @@ let kind = '';
 const normalize = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 function render() {
   const state = Object.fromEntries(fields.map(id => [id, $('#' + id).value]));
+  const boardOnly = $('#bare').checked;
+  $('#bare-info').hidden = !boardOnly;
+  $('.grid').classList.toggle('board-only', boardOnly);
   const query = state.q.trim().split(/\s+/).map(normalize);
   for (const tab of tabs) tab.setAttribute('aria-pressed', tab.dataset.kind === kind);
   const visible = cards.filter(card => {
     const d = card.dataset;
-    card.hidden = ($('#images').checked && d.images === '0') || (savedOnly && !saved.has(d.id)) || (kind && kind !== d.kind)
+    card.hidden = (boardOnly && d.bare !== '1') || ($('#images').checked && d.images === '0') || (savedOnly && !saved.has(d.id)) || (kind && kind !== d.kind)
       || (state.chip && !d.chip.split(' ').includes(state.chip))
       || (state.topic && state.topic !== d.topic) || (state.level && state.level !== d.level)
       || !query.every(word => normalize(d.search).includes(word));
@@ -66,6 +69,7 @@ function render() {
     ? '<h2>No saved projects yet</h2><p>Use the bookmark on a project to save it in this browser.</p><a class="back" href="./">Explore projects →</a>'
     : '<h2>No matches</h2><p>Try fewer filters or a broader search.</p>';
   const filters = Object.entries({...state, kind}).filter(([,v]) => v);
+  if (boardOnly) filters.push(['bare','1']);
   if ($('#images').checked) filters.push(['images','1']);
   $('#clear').hidden = !filters.length;
   const url = new URL(location.href);
@@ -80,8 +84,10 @@ if ($('#filters')) {
     $('[data-nav=projects]').classList.remove('active');
     $('[data-nav=saved]').classList.add('active');
   }
+  $('#bare').onchange = render;
   $('#images').onchange = render;
   function load(search) {
+    $('#bare').checked = search.get('bare') === '1';
     $('#images').checked = search.get('images') === '1';
     kind = tabs.find(b => b.dataset.kind === search.get('kind'))?.dataset.kind || '';
     for (const id of fields) {

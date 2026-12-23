@@ -2,15 +2,16 @@
 
 **[Explore the interactive directory](https://mfwarren.github.io/awesome-esp32/)** · [Compare 11 chip families](https://mfwarren.github.io/awesome-esp32/chips.html) · [Suggest a project](https://github.com/mfwarren/awesome-esp32/issues/new?template=suggest.yml)
 
-63 projects, libraries and experiments for the ESP32. Pick a goal below or search the site by board, skill level and parts you already have.
+66 projects, libraries and experiments for the ESP32. Pick a goal below or search the site by board, skill level and parts you already have.
 
 ## Start with a question
 
+- [What works with no extra hardware?](https://mfwarren.github.io/awesome-esp32/?bare=1) Try [ESPectre](https://mfwarren.github.io/awesome-esp32/espectre.html) for Wi-Fi motion sensing or [ESPresense](https://mfwarren.github.io/awesome-esp32/espresense.html) for Bluetooth proximity.
 - [Can Wi-Fi detect movement through a wall?](https://mfwarren.github.io/awesome-esp32/ruview.html) Compare RuView with [Espressif’s CSI examples](https://mfwarren.github.io/awesome-esp32/esp-csi.html).
 - [Can a Wi-Fi chip act as an LTE modem?](https://mfwarren.github.io/awesome-esp32/nomodem.html) See NoModem’s lab experiment and the [receiver it builds on](https://mfwarren.github.io/awesome-esp32/esp-sdr.html).
 - [Where can you start with a ready-made board?](https://mfwarren.github.io/awesome-esp32/?level=Beginner) Try a watch that counts your steps or a pixel clock that reads your notifications.
 
-[Browse 54 projects with photos or screenshots](https://mfwarren.github.io/awesome-esp32/?images=1)
+[Browse 57 projects with photos or screenshots](https://mfwarren.github.io/awesome-esp32/?images=1)
 
 ## Browse by interest
 
@@ -65,6 +66,9 @@ Chip tags are starting points. Check the linked hardware notes before buying a b
 
 ## Home
 
+- **[ESPectre](https://github.com/francescopace/espectre)** · Detect movement in a room using changes in Wi-Fi signals. See the motion trace in your browser or use it to trigger a light. [Build · Beginner · hardware](https://mfwarren.github.io/awesome-esp32/espectre.html)
+- **[ESPresense](https://github.com/ESPresense/ESPresense)** · Use Bluetooth signals to tell when your phone or watch is near your desk, then automate the room in Home Assistant. [Build · Intermediate · hardware](https://mfwarren.github.io/awesome-esp32/espresense.html)
+- **[ESPHome Bluetooth Proxy](https://github.com/esphome/bluetooth-proxies)** · Bring a distant Bluetooth LE sensor within reach of Home Assistant by relaying its data over Wi-Fi. [Build · Beginner · hardware](https://mfwarren.github.io/awesome-esp32/esphome-bluetooth-proxy.html)
 - **[IRis](https://github.com/nruizneiman/IRis)** · Learn infrared commands and put several remotes into one handheld. [Build · Intermediate · hardware](https://mfwarren.github.io/awesome-esp32/iris.html)
 - **[ESPHome](https://github.com/esphome/esphome)** · Bring a homemade sensor into Home Assistant with a short YAML file. [Tool · Beginner · hardware](https://mfwarren.github.io/awesome-esp32/esphome.html)
 - **[Tasmota](https://github.com/arendst/Tasmota)** · Control a smart device locally through its own web page or MQTT. [Build · Beginner · hardware](https://mfwarren.github.io/awesome-esp32/tasmota.html)

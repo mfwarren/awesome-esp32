@@ -141,8 +141,9 @@ article .art{position:relative;aspect-ratio:1.77;overflow:hidden}
 .cover.fit .photo{object-fit:contain;background:#f1f3f7}
 .total{position:absolute;bottom:11px;left:13px;background:#101726cc;color:white;display:flex;align-items:center;gap:6px;border-radius:6px;font-size:12px;font-weight:600;padding:4px 8px}
 .total .i{width:15px;height:15px}
-.photo-filter{display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:pointer}
-.photo-filter input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
+.options{display:flex;gap:16px}
+.options label{display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:pointer}
+.options input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
 .gallery:has(.slides:not([hidden])) .art{display:none}
 .gallery figure{margin:0}
 .enlarge{display:block;width:100%;position:relative;cursor:zoom-in;border-radius:16px;background:#edf0f5;overflow:hidden}
@@ -163,5 +164,18 @@ figcaption a:hover{text-decoration:underline}
 .gallery dialog .close{position:absolute;top:12px;right:12px;font-size:28px;line-height:1}
 .viewer-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px;font-size:15px}
 body:has(dialog[open]){overflow:hidden}
-@media(max-width:965px){.bar{align-items:stretch;flex-direction:column}.right{justify-content:space-between}}
+@media(max-width:1110px){.bar{align-items:stretch;flex-direction:column}.right{justify-content:space-between}}
 @media(max-width:540px){.right{gap:6px;font-size:12px;flex-wrap:wrap}.right select{font-size:12px}.viewer-row{font-size:13px}.gallery dialog>img{height:58dvh}}
+
+.trial,.board-only .summary{display:none}
+.board-only .trial{display:inline}
+#bare-info{margin:-5px 0 20px;font-size:15px}
+.starter{margin-top:20px;border-left:3px solid var(--blue);padding-left:15px}
+.starter a{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:620;color:var(--blue)}
+.starter p{margin-top:6px}
+@media(max-width:620px){
+  .right{flex-wrap:wrap}
+  .options{flex-basis:100%;font-size:14px;gap:18px;flex-wrap:wrap;row-gap:6px}
+  .options label{min-height:32px}
+  #bare-info{font-size:14px}
+}

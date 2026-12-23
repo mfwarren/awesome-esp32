@@ -11,6 +11,8 @@ from media import art, photos
 
 projects = rows("projects")
 chips = rows("chips")
+board_entries = rows("board-only")
+board_demos = {entry["repo"]: entry["demo"] for entry in board_entries}
 stats = json.loads((DATA / "stats.json").read_text())
 topics = sorted({p["topic"] for p in projects})
 kinds = ["Build", "Experiment", "Library", "Tool"]
@@ -35,7 +37,7 @@ def page(file, title, desc, body, section="projects"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · Awesome ESP32</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{URL}{file if file != "index.html" else ""}">
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script>
 </head><body><header><div class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="" width="35" height="35">Awesome ESP32</a>
 <nav>{nav}</nav><a class="github" href="{REPO}">GitHub {icon("arrow")}</a></div></header>
 <main class="wrap">{body}</main>
@@ -60,7 +62,9 @@ def cards(items):
         tags = " · ".join([p["topic"], p["kind"]])
         if fact.get("archived"):
             tags += " · Archived"
+        demo = board_demos.get(p["repo"], "")
         attrs = {
+            "bare": int(bool(demo)),
             "id": p["id"],
             "images": len(photos.get(p["repo"], [])),
             "topic": p["topic"],
@@ -71,12 +75,12 @@ def cards(items):
             "week": fact.get("week", ""),
             "pushed": fact.get("pushed", ""),
             "created": fact.get("created", ""),
-            "search": " ".join(p.values()) + " " + " ".join(map(chip, cs)),
+            "search": demo + " " + " ".join(p.values()) + " " + " ".join(map(chip, cs)),
         }
         data = " ".join(f'data-{k}="{e(str(v))}"' for k, v in attrs.items())
         out += f'''<article {data}>{art(p)}{save(p)}
 <div class="copy"><div class="meta">{e(tags)}</div>
-<h2><a href="{p["id"]}.html">{e(p["name"])}</a>{icon("next")}</h2><p>{e(p["summary"])}</p>
+<h2><a href="{p["id"]}.html">{e(p["name"])}</a>{icon("next")}</h2><p><span class="summary">{e(p["summary"])}</span><span class="trial">{e(demo)}</span></p>
 <div class="details"><span>{icon("chip")}{hardware}</span><span>{p["level"]}</span>
 <span title="{stars:,} GitHub stars">{icon("star")}{pretty if fact else "—"}</span></div></div></article>'''
     return '<div class="grid">' + out + "</div>"
@@ -123,7 +127,11 @@ def home():
 <section class="intro"><div><h1>Find your next build<span>.</span></h1><p>{desc}</p></div>
 <button id="random" class="primary">{icon("shuffle")} Surprise me</button></section>
 <div id="filters">{search}{filters}</div>
-<div class="bar"><div class="tabs">{tabs}</div><div class="right"><label class="photo-filter"><input id="images" type="checkbox">With images</label><span id="count" aria-live="polite"></span><button id="clear" hidden>Reset</button>{sort}</div></div>
+<div class="bar"><div class="tabs">{tabs}</div><div class="right"><div class="options">
+<label><input id="bare" type="checkbox" aria-describedby="bare-info">No extra hardware</label>
+<label><input id="images" type="checkbox">With images</label></div>
+<span id="count" aria-live="polite"></span><button id="clear" hidden>Reset</button>{sort}</div></div>
+<p id="bare-info" hidden>Try these with one compatible development board and a USB cable. Some need a computer, phone, Wi-Fi router or software such as Home Assistant.</p>
 <div id="empty" hidden></div>{cards(projects)}""",
     )
 
@@ -147,6 +155,12 @@ def project_page(p):
         f'<a class="pill" href="chip-{c.lower()}.html">{chip(c)} {icon("next")}</a>'
         for c in p["chips"].split()
     )
+    demo = board_demos.get(p["repo"])
+    starter = (
+        f'<aside class="starter"><a href="./?bare=1">No extra hardware {icon("next")}</a><p>{e(demo)}</p></aside>'
+        if demo
+        else ""
+    )
     related = sorted(
         (q for q in projects if q != p),
         key=lambda q: (
@@ -167,7 +181,7 @@ def project_page(p):
 <section class="feature"><div>{art(p, detail=True)}{save(p)}</div>
 <div><div class="meta">{e(p["topic"])} · {p["kind"]} · {p["level"]}</div><h1>{e(p["name"])}</h1>
 <p>{e(p["summary"])}</p><div class="actions"><a class="primary" href="{source}">View repository {icon("arrow")}</a>{extra}</div>{info}</div></section>
-<section class="notes"><div><h2>What you’ll need</h2><p>{e(p["kit"])}</p><div class="actions">{hardware}</div></div>
+<section class="notes"><div><h2>What you’ll need</h2><p>{e(p["kit"])}</p><div class="actions">{hardware}</div>{starter}</div>
 <div><h2>Before you start</h2><p>{e(p["note"])}</p></div></section><h2>Explore related projects</h2>{cards(related[:3])}''',
     )
 
@@ -215,6 +229,7 @@ def readme():
         "",
         "## Start with a question",
         "",
+        f"- [What works with no extra hardware?]({URL}?bare=1) Try [ESPectre]({URL}espectre.html) for Wi-Fi motion sensing or [ESPresense]({URL}espresense.html) for Bluetooth proximity.",
         f"- [Can Wi-Fi detect movement through a wall?]({URL}ruview.html) Compare RuView with [Espressif’s CSI examples]({URL}esp-csi.html).",
         f"- [Can a Wi-Fi chip act as an LTE modem?]({URL}nomodem.html) See NoModem’s lab experiment and the [receiver it builds on]({URL}esp-sdr.html).",
         f"- [Where can you start with a ready-made board?]({URL}?level=Beginner) Try a watch that counts your steps or a pixel clock that reads your notifications.",
@@ -257,6 +272,11 @@ def readme():
 
 def build():
     assert len(set(ids)) == len(ids)
+    assert len(board_entries) == len(board_demos), "Duplicate board-only entry"
+    assert board_demos.keys() <= {p["repo"] for p in projects}, (
+        "Unknown board-only project"
+    )
+    assert all(entry["demo"] and None not in entry for entry in board_entries)
     seen = set()
     for p in projects:
         assert None not in p and all(v for k, v in p.items() if k != "demo"), p

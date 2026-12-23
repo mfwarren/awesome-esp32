@@ -1,0 +1,20 @@
+repo|demo
+francescopace/espectre|Watch the motion graph in your browser as you walk between the board and your Wi-Fi router.
+ESPresense/ESPresense|Use one node and an MQTT broker to see when your own Bluetooth device comes close. Comparing rooms takes one node in each room.
+esphome/bluetooth-proxies|Put the board near a supported Bluetooth device and check that Home Assistant can reach it over Wi-Fi.
+ruvnet/RuView|Stream Wi-Fi measurements from one board to a computer and compare an empty room with someone walking through it.
+jonathanmuller/NoModem|Try the receive-only demo over USB. The full LTE connection requires an authorized lab and a SoftSIM.
+ESPARGOS/esp-sdr|Connect the board over USB and watch short bursts of radio samples arrive on your computer.
+ESPARGOS/esp-web-sdr|Open the waterfall in a Web Serial browser to see which frequencies are active near the board.
+espressif/esp-csi|Run the router example and plot changes in the wireless channel on your computer.
+s-iwaki-d/ESP32Drop|Send a file from a compatible Apple device to the PrintReceivedFiles example and read the output over USB. Use an S3 with PSRAM.
+espressif/esp-dl|Run the cat detection example on its bundled photo and read the result in the serial monitor. Check the model’s memory requirements.
+esphome/esphome|Report Wi-Fi signal strength to Home Assistant, then move the board between rooms to find weak spots.
+arendst/Tasmota|Open the board’s local information page to check uptime and Wi-Fi signal strength.
+HomeSpan/HomeSpan|Pair the SimpleLightBulb example with Apple Home and toggle the virtual light while watching the serial monitor.
+thelastoutpostworkshop/gpio_viewer|Watch pin states change in your browser while a sketch runs on the board.
+esphome/esp-web-tools|Install compatible firmware over USB from a Web Serial browser and inspect the logs.
+esp-rs/esp-hal|Print a message over the serial connection from a bare-metal Rust program.
+micropython/micropython|Open the Python prompt over USB and list nearby Wi-Fi networks.
+espressif/arduino-esp32|Run a serial sketch that reports free memory and uptime every few seconds.
+espressif/esp-idf|Run Espressif’s hello_world example to identify the CPU cores and flash size on your board.
